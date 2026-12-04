@@ -43,6 +43,11 @@ function validate(text: string): void {
   }
 }
 
+// Revision (pass 2): the brief demands one sentence, so the program
+// now guards that too. A sentence-terminating period is ". " (period
+// plus space) anywhere inside the text, or a period that is not the
+// final character — the "$0.004" in the bio is a decimal point, not a
+// sentence end, so it must not trip the guard.
 function validateBio(text: string): void {
   if (!text.includes("server bill")) {
     throw new Error("entry must stay on the server-bill subject");
@@ -52,6 +57,9 @@ function validateBio(text: string): void {
   }
   if (!text.includes("$0")) {
     throw new Error("entry must admit the $0 won so far");
+  }
+  if (text.includes(". ") || !text.endsWith(".")) {
+    throw new Error("entry must be exactly one sentence");
   }
 }
 
